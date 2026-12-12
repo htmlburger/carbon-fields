@@ -211,7 +211,7 @@ class Field implements Datastore_Holder_Interface {
 	 * @param string $raw_type
 	 * @param string $name lower case and underscore-delimited
 	 * @param string $label (optional) Automatically generated from $name if not present
-	 * @return Field
+	 * @return Association_Field|Block_Preview_Field|Broken_Field|Checkbox_Field|Color_Field|Complex_Field|Date_Field|Date_Time_Field|File_Field|Footer_Scripts_Field|Gravity_Form_Field|Header_Scripts_Field|Hidden_Field|Html_Field|Image_Field|Map_Field|Media_Gallery_Field|Multiselect_Field|Oembed_Field|Radio_Field|Radio_Image_Field|Rich_Text_Field|Select_Field|Separator_Field|Set_Field|Sidebar_Field|Text_Field|Textarea_Field|Time_Field
 	 */
 	public static function factory( $raw_type, $name, $label = null ) {
 		$type = Helper::normalize_type( $raw_type );
@@ -246,7 +246,10 @@ class Field implements Datastore_Holder_Interface {
 	 * An alias of factory().
 	 *
 	 * @see    Field::factory()
-	 * @return Field
+	 * @param string $raw_type
+	 * @param string $name lower case and underscore-delimited
+	 * @param string $label (optional) Automatically generated from $name if not present
+	 * @return Association_Field|Block_Preview_Field|Broken_Field|Checkbox_Field|Color_Field|Complex_Field|Date_Field|Date_Time_Field|File_Field|Footer_Scripts_Field|Gravity_Form_Field|Header_Scripts_Field|Hidden_Field|Html_Field|Image_Field|Map_Field|Media_Gallery_Field|Multiselect_Field|Oembed_Field|Radio_Field|Radio_Image_Field|Rich_Text_Field|Select_Field|Separator_Field|Set_Field|Sidebar_Field|Text_Field|Textarea_Field|Time_Field
 	 */
 	public static function make() {
 		return call_user_func_array( array( static::class, 'factory' ), func_get_args() );
