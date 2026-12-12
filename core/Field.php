@@ -41,7 +41,10 @@ class Field {
 	 * A proxy for the abstract field factory method.
 	 *
 	 * @see    \Carbon_Fields\Field\Field::factory()
-	 * @return \Carbon_Fields\Field\Field
+	 * @param string $raw_type
+	 * @param string $name lower case and underscore-delimited
+	 * @param string $label (optional) Automatically generated from $name if not present
+	 * @return \Carbon_Fields\Field\Association_Field|\Carbon_Fields\Field\Block_Preview_Field|\Carbon_Fields\Field\Broken_Field|\Carbon_Fields\Field\Checkbox_Field|\Carbon_Fields\Field\Color_Field|\Carbon_Fields\Field\Complex_Field|\Carbon_Fields\Field\Date_Field|\Carbon_Fields\Field\Date_Time_Field|\Carbon_Fields\Field\File_Field|\Carbon_Fields\Field\Footer_Scripts_Field|\Carbon_Fields\Field\Gravity_Form_Field|\Carbon_Fields\Field\Header_Scripts_Field|\Carbon_Fields\Field\Hidden_Field|\Carbon_Fields\Field\Html_Field|\Carbon_Fields\Field\Image_Field|\Carbon_Fields\Field\Map_Field|\Carbon_Fields\Field\Media_Gallery_Field|\Carbon_Fields\Field\Multiselect_Field|\Carbon_Fields\Field\Oembed_Field|\Carbon_Fields\Field\Radio_Field|\Carbon_Fields\Field\Radio_Image_Field|\Carbon_Fields\Field\Rich_Text_Field|\Carbon_Fields\Field\Select_Field|\Carbon_Fields\Field\Separator_Field|\Carbon_Fields\Field\Set_Field|\Carbon_Fields\Field\Sidebar_Field|\Carbon_Fields\Field\Text_Field|\Carbon_Fields\Field\Textarea_Field|\Carbon_Fields\Field\Time_Field
 	 */
 	public static function factory() {
 		return call_user_func_array( array( '\Carbon_Fields\Field\Field', 'factory' ), func_get_args() );
@@ -51,7 +54,10 @@ class Field {
 	 * An alias of factory().
 	 *
 	 * @see    \Carbon_Fields\Field\Field::factory()
-	 * @return \Carbon_Fields\Field\Field
+	 * @param string $raw_type
+	 * @param string $name lower case and underscore-delimited
+	 * @param string $label (optional) Automatically generated from $name if not present
+	 * @return \Carbon_Fields\Field\Association_Field|\Carbon_Fields\Field\Block_Preview_Field|\Carbon_Fields\Field\Broken_Field|\Carbon_Fields\Field\Checkbox_Field|\Carbon_Fields\Field\Color_Field|\Carbon_Fields\Field\Complex_Field|\Carbon_Fields\Field\Date_Field|\Carbon_Fields\Field\Date_Time_Field|\Carbon_Fields\Field\File_Field|\Carbon_Fields\Field\Footer_Scripts_Field|\Carbon_Fields\Field\Gravity_Form_Field|\Carbon_Fields\Field\Header_Scripts_Field|\Carbon_Fields\Field\Hidden_Field|\Carbon_Fields\Field\Html_Field|\Carbon_Fields\Field\Image_Field|\Carbon_Fields\Field\Map_Field|\Carbon_Fields\Field\Media_Gallery_Field|\Carbon_Fields\Field\Multiselect_Field|\Carbon_Fields\Field\Oembed_Field|\Carbon_Fields\Field\Radio_Field|\Carbon_Fields\Field\Radio_Image_Field|\Carbon_Fields\Field\Rich_Text_Field|\Carbon_Fields\Field\Select_Field|\Carbon_Fields\Field\Separator_Field|\Carbon_Fields\Field\Set_Field|\Carbon_Fields\Field\Sidebar_Field|\Carbon_Fields\Field\Text_Field|\Carbon_Fields\Field\Textarea_Field|\Carbon_Fields\Field\Time_Field
 	 */
 	public static function make() {
 		return call_user_func_array( array( static::class, 'factory' ), func_get_args() );
